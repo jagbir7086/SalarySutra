@@ -1,0 +1,92 @@
+#register{
+    height: 100%;
+    width:100%;
+}
+.register_container{
+    height: 90vh;
+    width:100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+}
+.register_left{
+    height: 100%;
+    width:50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.register_left h1{
+    font-size: 3rem;
+    font-weight: 800;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+}
+.register_left p{
+    font-size: 1rem;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+    padding-left: 25px;
+}
+.register_right{
+    height: 100%;
+    width:50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.register_right h2{
+    font-size: 2rem;
+    font-weight: 800;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+}
+.register_form{
+    height: 70%;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid black; 
+}
+.register_form h4{
+    font-size: 20px;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+}
+.register_form a{
+    font-size: 20px;
+    color: black;
+    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+}
+.register_form a:hover{
+    font-size: 20px;
+    color: blue;
+    font-family: arial, Helvetica, sans-serif;
+}
+#regi input{
+    height: 10%;
+    width: 80%;
+    border-radius: 5px;
+    border: none;
+    color: black;
+    background-color: lightgray;
+    padding-left: 10px;
+}
+.register_form button{
+    height: 10%;
+    width: 40%;
+    border-radius: 5px;
+    border: none;
+    background-color: black;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}

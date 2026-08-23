@@ -1,0 +1,81 @@
+
+*{
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+}
+#root {
+    height: 100%;
+    width: 100%;
+    font-family: 'Times New Roman', Times, serif;
+    overflow-x: hidden;
+    
+}
+.aboutus{
+    height: 120vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+}
+.aboutus1{
+    height: 60vh;
+    width: 100%;
+}
+.aboutus1 img{
+    height: 100%;
+    width: 100%;
+}
+.aboutus1 h1{
+    position: absolute;
+    top: 30%;
+    left: 10%;
+    color: black;
+    text-shadow: 2px 2px 6px white;
+}
+.aboutus2{
+    height: 60vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+}
+.aboutus1 h1{
+    font-size: 70px;
+    font-weight: 900;
+    font-family: poppins;
+    padding: 20px;
+    color: black;
+}
+.aboutus2 h2{
+    font-size: 20px;
+    font-weight: 500;
+    font-family: poppins;
+    padding: 20px;
+    color: black;
+}
+.aboutus2 h3{
+    font-size: 40px;
+    font-weight: 900;
+    font-family: poppins;
+    color: black;
+    padding: 20px;
+}
+.aboutus2 p{
+    font-size: 18px;
+    font-weight: 200;
+    font-family: poppins;
+    color: black;
+    padding-bottom: 10px;
+}
+.aboutus li{
+    font-size: 30px;
+    font-weight: 900;
+    font-family: poppins;
+    color: white;
+}
+.aboutus span{
+    font-size: 50px;
+}

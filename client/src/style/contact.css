@@ -1,0 +1,86 @@
+#contact{
+    height: 100%;
+    width: 100%;
+}
+.contactContainer{
+    height: 90vh;
+    width: 100%;
+    display: flex;
+    background-color: white;
+}
+.contact1{
+    height: 100vh;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.contact1 img{
+    height: 350px;
+    width: 600px;
+}
+.contact1 h3{
+    color: black;
+    font-size: 20px;
+    font-weight: 200;
+    padding-bottom: 10px;
+}
+.contact2{
+    height: 100vh;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.contact2_1{
+    height: 30%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.contact2_1 h4{
+    font-size: 20px;
+    font-weight: 200;
+    color: black;
+}
+.contact2_2{
+    height: 60%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+}
+ 
+#fillinblanks {
+    height: 100%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+#fillinblanks label {
+    font-size: 25px;
+    font-weight: 800;
+    color: black;
+    align-self: center;
+}
+#fillinblanks textarea {
+    height: 200px;
+    width: 100%;
+    border-radius: 5px;
+    color: black;
+    border: 1px solid rgba(0, 0, 0, 0.616);
+    background-color: rgb(235, 231, 231);
+    margin-top: 20px;
+    resize: vertical; 
+    white-space: pre-wrap; 
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
