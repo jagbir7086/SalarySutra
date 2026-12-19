@@ -1,13 +1,12 @@
 import React, { useState } from "react";
 import "../../style/rule2.css";
 import { calculateDistribution2 } from "../../script/salaryUtils2.js";
-import Navbar from "../Navbar.jsx";
-import Footer from "../Footer.jsx";
+import Navbar from "../navbar.jsx";
+import Footer from "../footer.jsx";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
-// Vite URL Fallback
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api/salary";
+const API_URL = `${API_BASE_URL}/api/salary`;
 
 function Rule2() {
   const [salary, setSalary] = useState("");
@@ -92,7 +91,7 @@ function Rule2() {
         month: currentMonth, // Exact current month e.g., "August"
         year: currentYear.toString(),
         salary: numSalary,
-        needs: result.needs || 0,
+        needs: result.expenses || 0,
         wants: 0,
         savings: result.savings || 0,
         housing: result.housing || 0,
@@ -142,7 +141,7 @@ function Rule2() {
         {distribution && (
           <div className="result">
             <p>
-              <strong>Expenses (80%):</strong> ₹{distribution.needs}
+              <strong>Expenses (80%):</strong> ₹{distribution.expenses}
             </p>
             <p>
               <strong>Savings (20%):</strong> ₹{distribution.savings}

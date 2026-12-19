@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
-import Navbar from "../navbar";
-import Footer from "../footer";
-import DateTimeDisplay from "./autodate";
+import Navbar from "../navbar.jsx";
+import Footer from "../footer.jsx";
+import DateTimeDisplay from "./autodate.jsx";
 import defaultPic from "../../assets/jagbirpic.JPG";
+import { API_BASE_URL } from "../../config/api.js";
 import "../../style/dashboard.css";
 
 function Dashboard() {
@@ -13,17 +14,43 @@ function Dashboard() {
   const [selectedMonth, setSelectedMonth] = useState("All");
 
   // Profile Picture State
-  const [profilePic, setProfilePic] = useState(defaultPic);
+  const [profilePic, setProfilePic] = useState(() => {
+    return localStorage.getItem("profilePic") || defaultPic;
+  });
   const fileInputRef = useRef(null);
 
   // Profile State
-  const [profile, setProfile] = useState({
-    fullname: "Jagbir Singh",
-    dob: "1995-08-02",
-    email: "jagbir@example.com",
-    mobile: "9876543210",
-    address: "Pune, India",
-    city: "Pune",
+  const [profile, setProfile] = useState(() => {
+    const defaults = {
+      fullname: "Jagbir Singh",
+      dob: "1995-08-02",
+      email: "jagbir@example.com",
+      mobile: "9876543210",
+      address: "Pune, India",
+      city: "Pune",
+    };
+
+    try {
+      const savedProfile = localStorage.getItem("profile");
+      if (savedProfile) {
+        Object.assign(defaults, JSON.parse(savedProfile));
+      }
+    } catch (error) {
+      console.error("Error parsing profile data:", error);
+    }
+
+    try {
+      const savedUser = localStorage.getItem("user");
+      if (savedUser) {
+        const parsedUser = JSON.parse(savedUser);
+        if (parsedUser.username) defaults.fullname = parsedUser.username;
+        if (parsedUser.email) defaults.email = parsedUser.email;
+      }
+    } catch (error) {
+      console.error("Error parsing user data:", error);
+    }
+
+    return defaults;
   });
 
   const months = [
@@ -42,30 +69,6 @@ function Dashboard() {
     "December",
   ];
 
-  // Load User Data from LocalStorage
-  useEffect(() => {
-    const savedUser = localStorage.getItem("user");
-    if (savedUser) {
-      try {
-        const parsedUser = JSON.parse(savedUser);
-        setProfile((prev) => ({
-          ...prev,
-          fullname: parsedUser.username || prev.fullname,
-          email: parsedUser.email || prev.email,
-        }));
-      } catch (error) {
-        console.error("Error parsing user data:", error);
-      }
-    }
-
-    // Load saved Profile Pic if available
-    const savedPic = localStorage.getItem("profilePic");
-    if (savedPic) {
-      setProfilePic(savedPic);
-    }
-  }, []);
-
-  // Handle Profile Picture Change
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -96,21 +99,21 @@ function Dashboard() {
     return [];
   };
 
-  const fetchDashboardData = () => {
+  const fetchDashboardData = useCallback(() => {
     axios
-      .get("http://localhost:5000/api/salary")
+      .get(`${API_BASE_URL}/api/salary`)
       .then((res) => setRecords(extractArrayData(res.data)))
       .catch((err) => console.error("Error fetching salaries:", err));
 
     axios
-      .get("http://localhost:5000/api/journal")
+      .get(`${API_BASE_URL}/api/journal`)
       .then((res) => setJournalEntries(extractArrayData(res.data)))
       .catch((err) => console.error("Error fetching journals:", err));
-  };
+  }, []);
 
   useEffect(() => {
     fetchDashboardData();
-  }, []);
+  }, [fetchDashboardData]);
 
   const getItemMonth = (item) => {
     if (!item) return "";
@@ -149,13 +152,19 @@ function Dashboard() {
     if (window.confirm(`Delete ${month} ${year} record?`)) {
       try {
         await axios.delete(
-          `http://localhost:5000/api/salary?month=${month}&year=${year}`,
+          `${API_BASE_URL}/api/salary?month=${encodeURIComponent(month)}&year=${encodeURIComponent(year)}`,
         );
         fetchDashboardData();
       } catch (error) {
+        console.error("Error deleting salary:", error);
         alert("Failed to delete record.");
       }
     }
+  };
+
+  const handleSaveProfile = () => {
+    localStorage.setItem("profile", JSON.stringify(profile));
+    setIsEditing(false);
   };
 
   const handleChange = (e) => {
@@ -166,13 +175,15 @@ function Dashboard() {
     const monthlyMap = {};
 
     records.forEach((rec) => {
-      const mKey = (rec.month || "").trim();
-      if (!mKey) return;
+      const monthName = (rec.month || "").trim();
+      if (!monthName) return;
+      const year = rec.year || new Date().getFullYear();
+      const mapKey = `${monthName.toLowerCase()}-${year}`;
 
-      if (!monthlyMap[mKey]) {
-        monthlyMap[mKey] = {
-          month: mKey,
-          year: rec.year || new Date().getFullYear(),
+      if (!monthlyMap[mapKey]) {
+        monthlyMap[mapKey] = {
+          month: monthName,
+          year: year,
           salary: Number(rec.salary || 0),
           needs: Number(rec.needs || 0),
           wants: Number(rec.wants || 0),
@@ -180,24 +191,25 @@ function Dashboard() {
           isSalaryRecord: true,
         };
       } else {
-        monthlyMap[mKey].salary += Number(rec.salary || 0);
-        monthlyMap[mKey].needs += Number(rec.needs || 0);
-        monthlyMap[mKey].wants += Number(rec.wants || 0);
-        monthlyMap[mKey].savings += Number(rec.savings || 0);
+        monthlyMap[mapKey].salary += Number(rec.salary || 0);
+        monthlyMap[mapKey].needs += Number(rec.needs || 0);
+        monthlyMap[mapKey].wants += Number(rec.wants || 0);
+        monthlyMap[mapKey].savings += Number(rec.savings || 0);
       }
     });
 
     journalEntries.forEach((item) => {
-      const mKey = getItemMonth(item);
-      if (!mKey) return;
+      const monthName = getItemMonth(item);
+      if (!monthName) return;
 
       const amt = Number(item.amount || 0);
       const type = (item.type || "").trim().toLowerCase();
       const year = getItemYear(item);
+      const mapKey = `${monthName.toLowerCase()}-${year}`;
 
-      if (!monthlyMap[mKey]) {
-        monthlyMap[mKey] = {
-          month: mKey,
+      if (!monthlyMap[mapKey]) {
+        monthlyMap[mapKey] = {
+          month: monthName,
           year: year,
           salary: 0,
           needs: 0,
@@ -208,11 +220,11 @@ function Dashboard() {
       }
 
       if (type === "needs" || type === "need") {
-        monthlyMap[mKey].needs += amt;
+        monthlyMap[mapKey].needs += amt;
       } else if (type === "wants" || type === "want") {
-        monthlyMap[mKey].wants += amt;
+        monthlyMap[mapKey].wants += amt;
       } else if (type === "saving" || type === "savings") {
-        monthlyMap[mKey].savings += amt;
+        monthlyMap[mapKey].savings += amt;
       }
     });
 
@@ -352,7 +364,7 @@ function Dashboard() {
               ) : (
                 <button
                   className="updatebtn"
-                  onClick={() => setIsEditing(false)}
+                  onClick={handleSaveProfile}
                 >
                   Save / Update
                 </button>

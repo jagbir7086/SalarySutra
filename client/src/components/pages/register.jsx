@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import axios from "axios";
-import Navbar from "../Navbar.jsx";
-import Footer from "../Footer.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import Navbar from "../navbar.jsx";
+import Footer from "../footer.jsx";
+import { API_BASE_URL } from "../../config/api.js";
 import "../../style/register.css";
 
 const Register = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     username: "",
     email: "",
@@ -26,7 +29,7 @@ const Register = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/register",
+        `${API_BASE_URL}/api/auth/register`,
         {
           username: formData.username,
           email: formData.email,
@@ -42,6 +45,7 @@ const Register = () => {
           password: "",
           confirm_password: "",
         });
+        navigate("/login");
       }
     } catch (error) {
       alert(error.response?.data?.message || "❌ Registration failed!");
@@ -103,7 +107,7 @@ const Register = () => {
             />
             <button type="submit">Register</button>
             <h4>
-              Already have an account? <a href="/login">Login</a>
+              Already have an account? <Link to="/login">Login</Link>
             </h4>
           </form>
         </div>

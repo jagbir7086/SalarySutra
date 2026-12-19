@@ -1,9 +1,8 @@
 import express from "express";
-import { getFinanceData } from "../controllers/datacontroller.js";
+import { getFinanceData } from "../controllers/dataController.js";
 
 const router = express.Router();
 
-// ✅ यहाँ /finance route define करो
 router.get("/finance", getFinanceData);
 
 export default router;

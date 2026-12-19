@@ -71,13 +71,13 @@
   .calculator_box2{
     height: 75%;
     width: 100%;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(1, 1fr);
     display: grid;
     align-items: center;
-    justify-items: space-evenly;
+    justify-items: center;
     gap: 20px;  
-    padding-left: 50px;
+    padding: 0 30px;
   }
   .dabba1{
     height: 300px;

@@ -3,7 +3,6 @@ import Navbar from "../navbar";
 import Footer from "../footer";
 import "../../style/about.css";
 import Jagbir from "../../assets/jagbirpic.JPG";
-import Background from "../../assets/ssutra.png";
 
 const About = () => {
   return (

@@ -8,10 +8,9 @@ import Calculator from "./components/pages/calculator.jsx";
 import Register from "./components/pages/register.jsx";
 import Login from "./components/pages/login.jsx";
 import Dashboard from "./components/pages/dashboard.jsx";
-import Rule1 from "./components/pages/rule1.jsx";  
+import Rule1 from "./components/pages/rule1.jsx";
 import Rule2 from "./components/pages/rule2.jsx";
 import Rule3 from "./components/pages/rule3.jsx";
-import dashboard from "./components/pages/dashboard.jsx";
 import DateTimeDisplay from "./components/pages/autodate.jsx";
 import Journal from "./components/pages/journal.jsx";
 
@@ -31,8 +30,9 @@ function App() {
         <Route path="/rule1" element={<Rule1 />} />
         <Route path="/rule2" element={<Rule2 />} />
         <Route path="/rule3" element={<Rule3 />} />
-        <Route path="/autodate" element={DateTimeDisplay} />
+        <Route path="/autodate" element={<DateTimeDisplay />} />
         <Route path="/journal" element={<Journal />} />
+        <Route path="*" element={<Home />} />
       </Routes>
     </BrowserRouter>
   );

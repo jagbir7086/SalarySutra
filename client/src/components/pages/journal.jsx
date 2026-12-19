@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import Navbar from "../navbar";
-import Footer from "../footer";
+import Navbar from "../navbar.jsx";
+import Footer from "../footer.jsx";
+import { API_BASE_URL } from "../../config/api.js";
 import "../../style/journal.css";
 
 function Journal() {
@@ -16,7 +17,7 @@ function Journal() {
 
   const fetchEntries = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/journal");
+      const res = await axios.get(`${API_BASE_URL}/api/journal`);
       if (res.data && res.data.data) {
         setEntries(res.data.data);
       }
@@ -26,7 +27,18 @@ function Journal() {
   };
 
   useEffect(() => {
-    fetchEntries();
+    let ignore = false;
+    axios
+      .get(`${API_BASE_URL}/api/journal`)
+      .then((res) => {
+        if (!ignore && res.data && res.data.data) {
+          setEntries(res.data.data);
+        }
+      })
+      .catch((err) => console.error("Error fetching journal entries:", err));
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleChange = (e) => {
@@ -35,7 +47,7 @@ function Journal() {
 
  const handleSubmit = async (e) => {
    e.preventDefault();
-   if (!formData.amount || formData.amount <= 0) {
+   if (!formData.amount || Number(formData.amount) <= 0) {
      alert("Please enter a valid amount");
      return;
    }
@@ -72,7 +84,7 @@ function Journal() {
    };
 
    try {
-     await axios.post("http://localhost:5000/api/journal", payload);
+     await axios.post(`${API_BASE_URL}/api/journal`, payload);
      alert("Journal entry added successfully!");
      setFormData({
        date: new Date().toISOString().split("T")[0],
@@ -83,14 +95,15 @@ function Journal() {
      });
      fetchEntries();
    } catch (err) {
-     alert("Error saving entry");
+     console.error("Error saving entry:", err);
+     alert(err.response?.data?.error || "Error saving entry");
    }
  };
 
   const handleDelete = async (id) => {
     if (window.confirm("Delete this transaction?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/journal/${id}`);
+        await axios.delete(`${API_BASE_URL}/api/journal/${id}`);
         fetchEntries();
       } catch (err) {
         console.error("Delete error:", err);

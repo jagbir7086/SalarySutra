@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "../style/footer.css";
 
 const Footer = () => {
@@ -6,46 +7,46 @@ const Footer = () => {
     <div id="rootfooter">
       <div className="footerpart1">
         <div className="footer1">
-          <a href="/">
+          <Link to="/">
             <h2>Home</h2>
-          </a>
-          <a href="about">
+          </Link>
+          <Link to="/about">
             <h2>About</h2>
-          </a>
-          <a href="contact">
+          </Link>
+          <Link to="/contact">
             <h2>Contact</h2>
-          </a>
-          <a href="calculator">
+          </Link>
+          <Link to="/calculator">
             <h2>Calculator</h2>
-          </a>
+          </Link>
         </div>
         <div className="footer2">
-          <a href="">
+          <Link to="/dashboard">
             <h2>Profile</h2>
-          </a>
-          <a href="">
-            <h2>salary</h2>
-          </a>
-          <a href="">
+          </Link>
+          <Link to="/calculator">
+            <h2>Salary</h2>
+          </Link>
+          <Link to="/journal">
             <h2>Expenses</h2>
-          </a>
-          <a href="">
+          </Link>
+          <Link to="/dashboard">
             <h2>Savings</h2>
-          </a>
+          </Link>
         </div>
         <div className="footer3">
-          <a href="vision">
+          <Link to="/about">
             <h2>Vision</h2>
-          </a>
-          <a href="help">
+          </Link>
+          <Link to="/contact">
             <h2>Help</h2>
-          </a>
-          <a href="register">
+          </Link>
+          <Link to="/register">
             <h2>Register</h2>
-          </a>
-          <a href="login">
+          </Link>
+          <Link to="/login">
             <h2>Login</h2>
-          </a>
+          </Link>
         </div>
       </div>
       <div className="footerpart2">

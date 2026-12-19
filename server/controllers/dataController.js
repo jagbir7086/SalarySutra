@@ -1,16 +1,17 @@
-import yahooFinance from "yahoo-finance2"; // ✅ Sahi import tarika
+import YahooFinance from "yahoo-finance2";
+
+const yahooFinance = new YahooFinance();
 
 export const getFinanceData = async (req, res) => {
   try {
     const symbols = ["RELIANCE.NS", "ADANIGREEN.NS", "TCS.NS"];
 
-    // ✅ yahooFinance.quote directly call hoga
     const quotes = await Promise.all(
       symbols.map((symbol) => yahooFinance.quote(symbol)),
     );
 
     const results = quotes.map((quote) => ({
-      symbol: quote.symbol, // ✅ symbols[i] ki jagah quote.symbol use karna zyada safe hai
+      symbol: quote.symbol,
       price: quote.regularMarketPrice,
       change: quote.regularMarketChange,
       percent: quote.regularMarketChangePercent,

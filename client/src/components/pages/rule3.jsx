@@ -1,13 +1,12 @@
 import React, { useState } from "react";
 import "../../style/rule3.css";
 import { calculateDistribution3 } from "../../script/salaryUtils3.js";
-import Navbar from "../Navbar.jsx";
-import Footer from "../Footer.jsx";
+import Navbar from "../navbar.jsx";
+import Footer from "../footer.jsx";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
-// Vite URL Fallback
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api/salary";
+const API_URL = `${API_BASE_URL}/api/salary`;
 
 function Rule3() {
   const [salary, setSalary] = useState("");

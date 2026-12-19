@@ -1,35 +1,47 @@
-import React from 'react';
-import "../style/navbar.css"
+import React from "react";
+import { Link } from "react-router-dom";
+import logo from "../assets/logo.png";
+import "../style/navbar.css";
 
 const Navbar = () => {
   return (
     <div id="rootnav">
-          <div className="nav1">
-              <img src="./src/assets/logo.png" alt="logo" />
-        <a href="/">
+      <div className="nav1">
+        <img src={logo} alt="SalarySutra logo" />
+        <Link to="/">
           <h3>SalarySutra</h3>
-        </a>
+        </Link>
       </div>
       <div className="nav2">
-        <a href="/">
+        <Link to="/">
           <h2>Home</h2>
-        </a>
-        <a href="about">
+        </Link>
+        <Link to="/about">
           <h2>About</h2>
-        </a>
-        <a href="calculator">
+        </Link>
+        <Link to="/calculator">
           <h2>Calculator</h2>
-        </a>
-        <a href="dashboard"><h2>Dashboard</h2></a>
-        <a href="journal"><h2>Journal</h2></a>
-        <a href="contact"><h2>Contact</h2></a>
+        </Link>
+        <Link to="/dashboard">
+          <h2>Dashboard</h2>
+        </Link>
+        <Link to="/journal">
+          <h2>Journal</h2>
+        </Link>
+        <Link to="/contact">
+          <h2>Contact</h2>
+        </Link>
       </div>
-          <div className="nav3">
-              <a href="register"><h4>Register</h4></a>
-              <a href="login"><h4>Login</h4></a>
+      <div className="nav3">
+        <Link to="/register">
+          <h4>Register</h4>
+        </Link>
+        <Link to="/login">
+          <h4>Login</h4>
+        </Link>
       </div>
     </div>
   );
-}
+};
 
-export default Navbar
+export default Navbar;

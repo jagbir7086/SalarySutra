@@ -1,6 +1,7 @@
 import React from 'react';
-import Navbar from '../Navbar';
-import Footer from '../Footer';
+import { Link } from 'react-router-dom';
+import Navbar from '../navbar.jsx';
+import Footer from '../footer.jsx';
 import '../../style/calculator.css';
 
 const Calculator = () => {
@@ -26,8 +27,7 @@ const Calculator = () => {
             <p>50-30-20 Rule → ₹25,000 needs, ₹15,000 wants, ₹10,000 savings</p>
             <p>80-20 Rule → ₹40,000 expenses, ₹10,000 savings</p>
             <p>
-              70-20-10 Rule → ₹35,000 living, ₹10,000 savings, ₹5,000
-              debt/charity
+              70-20-10 Rule → ₹35,000 needs, ₹10,000 wants, ₹5,000 savings
             </p>
           </div>
           <div className="calculator_box2">
@@ -39,9 +39,9 @@ const Calculator = () => {
                 <p>50% → Needs (rent, utilities, groceries)</p>
               </div>
               <div className="dabba1_1">
-                <a href="/rule1">
+                <Link to="/rule1">
                   <button>Calculate</button>
-                </a>
+                </Link>
               </div>
             </div>
             <div className="dabba1">
@@ -52,22 +52,22 @@ const Calculator = () => {
                 <p>Simplest, ensures you “pay yourself first.”</p>
               </div>
               <div className="dabba1_1">
-                <a href="/rule2">
+                <Link to="/rule2">
                   <button>Calculate</button>
-                </a>
+                </Link>
               </div>
             </div>
             <div className="dabba1">
               <div className="dabba1_1">
                 <h3>70-20-10 Rule</h3>
                 <p>70% → Needs</p>
-                <p>20% → Savings/investments</p>
-                <p>10% → Charity/personal growth</p>
+                <p>20% → Wants</p>
+                <p>10% → Savings/investments</p>
               </div>
               <div className="dabba1_1">
-                <a href="/rule3">
+                <Link to="/rule3">
                   <button>Calculate</button>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

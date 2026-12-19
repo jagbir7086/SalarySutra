@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import Navbar from "../Navbar.jsx";
-import Footer from "../Footer.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import Navbar from "../navbar.jsx";
+import Footer from "../footer.jsx";
+import { API_BASE_URL } from "../../config/api.js";
 import "../../style/login.css";
 
 const Login = () => {
@@ -19,7 +20,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           email,
           password,
@@ -32,8 +33,8 @@ const Login = () => {
         // 1. User details ko LocalStorage me Save karein
         localStorage.setItem("user", JSON.stringify(response.data.user));
 
-        // 2. Direct Dashboard / Home page par navigate karein
-        navigate("/dashboard"); // Agar aapka route "/" hai toh navigate('/') kar lijiye
+        // 2. Direct Dashboard page par navigate karein
+        navigate("/dashboard");
       }
     } catch (error) {
       alert(error.response?.data?.message || "❌ Invalid Email or Password!");
@@ -79,7 +80,7 @@ const Login = () => {
                 {loading ? "Logging in..." : "Login"}
               </button>
               <h4>
-                Don't have an account? <a href="/register">Register</a>
+                Don't have an account? <Link to="/register">Register</Link>
               </h4>
             </form>
           </div>
